@@ -1,6 +1,6 @@
 # Tower Relay
 
-A small container that runs on your Unraid server, watches it and sends push notifications to the [Tower](https://k-tech.rs/tower/) app. If you allow it, it also upgrades your Compose Manager stacks. It has no npm dependencies, keeps its state in one JSON file and sends notifications only through the Expo push service.
+A small container that runs on your Unraid server, watches it and sends push notifications to the [Tower](https://k-tech.rs/tower/) app. Tower is on [Google Play](https://play.google.com/store/apps/details?id=dev.ktech.tower) and coming soon to the App Store. If you allow it, it also upgrades your Compose Manager stacks. It has no npm dependencies, keeps its state in one JSON file and sends notifications only through the Expo push service.
 
 ## What it sends
 

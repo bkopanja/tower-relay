@@ -7,7 +7,7 @@
   <Privileged>false</Privileged>
   <Support>https://k-tech.rs/tower/support/</Support>
   <Project>https://github.com/bkopanja/tower-relay</Project>
-  <Overview>Watches your Unraid server and sends push notifications to the Tower app: Unraid alerts, stopped containers and outages. Keep the port on your LAN or VPN.</Overview>
+  <Overview>Watches your Unraid server and sends push notifications to the Tower app: Unraid alerts, stopped containers and outages. Keep the port on your LAN or VPN. Get Tower on Google Play: https://play.google.com/store/apps/details?id=dev.ktech.tower (coming soon to the App Store).</Overview>
   <Category>Tools: Status:Stable</Category>
   <Icon>https://k-tech.rs/tower/icon.png</Icon>
   <ExtraParams>--restart unless-stopped</ExtraParams>
