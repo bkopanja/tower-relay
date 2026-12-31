@@ -41,39 +41,40 @@ You need Unraid 7.2 or newer.
    openssl rand -hex 24
    ```
 
-3. Start the relay with your server address, key and secret:
+3. Open the **Apps** tab, search for **tower-relay** and click Install. Fill in:
 
-   ```sh
-   docker run -d --name tower-relay --restart unless-stopped \
-     -p 8787:8787 \
-     -v /mnt/user/appdata/tower-relay:/data \
-     -e UNRAID_URL=http://192.168.1.20 \
-     -e UNRAID_API_KEY=your-viewer-key \
-     -e RELAY_SECRET=your-secret \
-     ghcr.io/bkopanja/tower-relay:latest
-   ```
+   | Field | Value |
+   | --- | --- |
+   | Unraid address | The address you open Unraid with, e.g. `http://192.168.1.20`. Add the port if you use a custom one |
+   | Unraid API key | The key from step 1 |
+   | Pairing secret | The secret from step 2 |
 
-4. In Tower open Settings > Tower Relay, enter `http://192.168.1.20:8787` and the same secret, connect, and turn notifications on.
+   Leave the rest as it is and click Apply.
 
-### With the Unraid Docker page
+4. In Tower open Settings > Tower Relay, enter `http://192.168.1.20:8787` with your server's address and the same secret, connect, and turn notifications on.
 
-Prefer a form? Save the template to the flash drive, then go to Docker > Add Container and pick **tower-relay** under Template:
+To update it, use the update button on the Docker page.
+
+### With docker run
+
+Not in Apps yet, or you prefer the terminal? Do this instead of step 3:
 
 ```sh
-wget -O /boot/config/plugins/dockerMan/templates-user/my-tower-relay.xml \
-  https://raw.githubusercontent.com/bkopanja/tower-relay/main/unraid/tower-relay.xml
+docker run -d --name tower-relay --restart unless-stopped \
+  -p 8787:8787 \
+  -v /mnt/user/appdata/tower-relay:/data \
+  -e UNRAID_URL=http://192.168.1.20 \
+  -e UNRAID_API_KEY=your-viewer-key \
+  -e RELAY_SECRET=your-secret \
+  ghcr.io/bkopanja/tower-relay:latest
 ```
 
-### Update
-
-With the template, use the update button on the Docker page. With `docker run`:
+To update it, run these and then the same `docker run` command again. Your paired devices are kept in the data folder.
 
 ```sh
 docker pull ghcr.io/bkopanja/tower-relay:latest
 docker rm -f tower-relay
 ```
-
-Then run the `docker run` command from step 3 again. Your paired devices are kept in the data folder.
 
 ### Build it yourself
 
@@ -89,7 +90,15 @@ The relay also compares the images of your stacks with their registry every 6 ho
 
 This needs the Docker socket. **Anyone who controls a container with the Docker socket controls the whole server.** The relay only accepts the ID of an existing Compose Manager stack, but turn this on only if you are fine with that, use a long secret and keep port 8787 on your LAN or VPN.
 
-Add these to `docker run`:
+If you installed from Apps, edit the container on the Docker page and use **Add another Path, Port, Variable, Label or Device** three times:
+
+| Type | Container side | Value |
+| --- | --- | --- |
+| Variable | Key `STACK_UPGRADES` | `true` |
+| Path | `/var/run/docker.sock` | `/var/run/docker.sock` |
+| Path, read only | `/boot/config/plugins/compose.manager` | `/boot/config/plugins/compose.manager` |
+
+With `docker run`, add these lines before the image name:
 
 ```sh
   -e STACK_UPGRADES=true \
