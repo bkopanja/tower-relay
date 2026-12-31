@@ -18,7 +18,7 @@ Each device picks its categories in Tower under Settings > Push notifications. A
 
 | Variable | Required | Default | |
 | --- | --- | --- | --- |
-| `UNRAID_URL` | yes | | Same address you use in Tower, e.g. `http://192.168.1.20`. With SSL enabled use the `https://` address, and add the port if the web UI uses a custom one |
+| `UNRAID_URL` | yes | | Same address you use in Tower, e.g. `http://192.168.1.20`. With SSL enabled use the `https://` address, and add the port if the web UI uses a custom one, e.g. `http://192.168.1.20:3080`. Without `http://` or `https://` the relay uses `http://` |
 | `UNRAID_API_KEY` | yes | | An API key with the Viewer role is enough |
 | `RELAY_SECRET` | yes | | Any long random string. Tower asks for it as the pairing secret |
 | `UNRAID_CERT_FINGERPRINT` | no | | SHA-256 fingerprint of a self-signed certificate. If it is needed, `docker logs tower-relay` prints the value. Compare it with the one your browser shows |

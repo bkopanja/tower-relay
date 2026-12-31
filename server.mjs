@@ -8,9 +8,10 @@ import { join } from 'node:path';
 import { createStacks } from './stacks.mjs';
 import { createUnraidClient } from './unraid.mjs';
 
-const VERSION = '0.3.2';
+const VERSION = '0.3.3';
 const env = process.env;
-const UNRAID_URL = (env.UNRAID_URL ?? '').trim().replace(/\/+$/, '').replace(/\/graphql$/, '');
+const ADDRESS = (env.UNRAID_URL ?? '').trim().replace(/\/+$/, '').replace(/\/graphql$/, '');
+const UNRAID_URL = !ADDRESS || /^https?:\/\//i.test(ADDRESS) ? ADDRESS : `http://${ADDRESS}`;
 const API_KEY = (env.UNRAID_API_KEY ?? '').trim();
 const SECRET = (env.RELAY_SECRET ?? '').trim();
 const PORT = Number(env.PORT ?? 8787);
